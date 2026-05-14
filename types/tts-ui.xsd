@@ -1,0 +1,1068 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- ============================================================
+       TTS XML UI Schema
+       Source: https://api.tabletopsimulator.com/ui/introUI/
+       ============================================================ -->
+
+  <!-- ============================================================
+       Reusable simple types
+       ============================================================ -->
+
+  <xs:simpleType name="colorValue">
+    <xs:annotation><xs:documentation>
+      Color: #RRGGBB, #RRGGBBAA, rgb(r,g,b), rgba(r,g,b,a), or player color name (White, Red, Blue…)
+    </xs:documentation></xs:annotation>
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="colorBlock">
+    <xs:annotation><xs:documentation>
+      Four pipe-separated colors: normalColor|highlightedColor|pressedColor|disabledColor
+    </xs:documentation></xs:annotation>
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="boolValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="true"/>
+      <xs:enumeration value="false"/>
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="0"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="alignmentValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UpperLeft"/>
+      <xs:enumeration value="UpperCenter"/>
+      <xs:enumeration value="UpperRight"/>
+      <xs:enumeration value="MiddleLeft"/>
+      <xs:enumeration value="MiddleCenter"/>
+      <xs:enumeration value="MiddleRight"/>
+      <xs:enumeration value="LowerLeft"/>
+      <xs:enumeration value="LowerCenter"/>
+      <xs:enumeration value="LowerRight"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="fontStyleValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Normal"/>
+      <xs:enumeration value="Bold"/>
+      <xs:enumeration value="Italic"/>
+      <xs:enumeration value="BoldAndItalic"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="showAnimationValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None"/>
+      <xs:enumeration value="Grow"/>
+      <xs:enumeration value="FadeIn"/>
+      <xs:enumeration value="SlideIn_Left"/>
+      <xs:enumeration value="SlideIn_Right"/>
+      <xs:enumeration value="SlideIn_Top"/>
+      <xs:enumeration value="SlideIn_Bottom"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="hideAnimationValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None"/>
+      <xs:enumeration value="Shrink"/>
+      <xs:enumeration value="FadeOut"/>
+      <xs:enumeration value="SlideOut_Left"/>
+      <xs:enumeration value="SlideOut_Right"/>
+      <xs:enumeration value="SlideOut_Top"/>
+      <xs:enumeration value="SlideOut_Bottom"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tooltipPositionValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Above"/>
+      <xs:enumeration value="Below"/>
+      <xs:enumeration value="Left"/>
+      <xs:enumeration value="Right"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="rectAlignmentValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UpperLeft"/>
+      <xs:enumeration value="UpperCenter"/>
+      <xs:enumeration value="UpperRight"/>
+      <xs:enumeration value="MiddleLeft"/>
+      <xs:enumeration value="MiddleCenter"/>
+      <xs:enumeration value="MiddleRight"/>
+      <xs:enumeration value="LowerLeft"/>
+      <xs:enumeration value="LowerCenter"/>
+      <xs:enumeration value="LowerRight"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="horizontalOverflowValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Wrap"/>
+      <xs:enumeration value="Overflow"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="verticalOverflowValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Truncate"/>
+      <xs:enumeration value="Overflow"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="imageTypeValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Simple"/>
+      <xs:enumeration value="Sliced"/>
+      <xs:enumeration value="Filled"/>
+      <xs:enumeration value="Tiled"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="movementTypeValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Unrestricted"/>
+      <xs:enumeration value="Elastic"/>
+      <xs:enumeration value="Clamped"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="scrollbarVisibilityValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Permanent"/>
+      <xs:enumeration value="AutoHide"/>
+      <xs:enumeration value="AutoHideAndExpandViewport"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="lineTypeValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="SingleLine"/>
+      <xs:enumeration value="MultiLineSubmit"/>
+      <xs:enumeration value="MultiLineNewLine"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="characterValidationValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None"/>
+      <xs:enumeration value="Integer"/>
+      <xs:enumeration value="Decimal"/>
+      <xs:enumeration value="Alphanumeric"/>
+      <xs:enumeration value="Name"/>
+      <xs:enumeration value="EmailAddress"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="transitionValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None"/>
+      <xs:enumeration value="ColorTint"/>
+      <xs:enumeration value="SpriteSwap"/>
+      <xs:enumeration value="Animation"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="constraintValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Flexible"/>
+      <xs:enumeration value="FixedColumnCount"/>
+      <xs:enumeration value="FixedRowCount"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="startCornerValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UpperLeft"/>
+      <xs:enumeration value="UpperRight"/>
+      <xs:enumeration value="LowerLeft"/>
+      <xs:enumeration value="LowerRight"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="startAxisValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Horizontal"/>
+      <xs:enumeration value="Vertical"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="iconAlignmentValue">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Left"/>
+      <xs:enumeration value="Right"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ============================================================
+       Attribute groups
+       ============================================================ -->
+
+  <!-- General attributes shared by all elements -->
+  <xs:attributeGroup name="generalAttributes">
+    <xs:attribute name="id" type="xs:string">
+      <xs:annotation><xs:documentation>Unique identifier used to reference this element from Lua.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="class" type="xs:string">
+      <xs:annotation><xs:documentation>Space-separated list of class names. Element inherits attributes from matching Defaults entries.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="active" type="boolValue">
+      <xs:annotation><xs:documentation>Whether this element and its children are visible and contribute to layout. Default: true</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="visibility" type="xs:string">
+      <xs:annotation><xs:documentation>Pipe-separated visibility targets: Host, Admin, White, Red, Blue, Green, etc. Empty = visible to all.</xs:documentation></xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+
+  <!-- Text attributes -->
+  <xs:attributeGroup name="textAttributes">
+    <xs:attribute name="text" type="xs:string">
+      <xs:annotation><xs:documentation>Text content to display.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="alignment" type="alignmentValue">
+      <xs:annotation><xs:documentation>Typographic alignment within the bounding box. Default: MiddleCenter</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="color" type="colorValue">
+      <xs:annotation><xs:documentation>Text color. Default: #323232</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="fontStyle" type="fontStyleValue">
+      <xs:annotation><xs:documentation>Default: Normal</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="fontSize" type="xs:string">
+      <xs:annotation><xs:documentation>Height of text in pixels. Default: 14</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="resizeTextForBestFit" type="boolValue">
+      <xs:annotation><xs:documentation>Ignores fontSize and sizes text to fill the bounding box. Default: false</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="resizeTextMinSize" type="xs:string">
+      <xs:annotation><xs:documentation>Minimum font size when resizeTextForBestFit is active. Default: 10</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="resizeTextMaxSize" type="xs:string">
+      <xs:annotation><xs:documentation>Maximum font size when resizeTextForBestFit is active. Default: 40</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="horizontalOverflow" type="horizontalOverflowValue">
+      <xs:annotation><xs:documentation>Wrap | Overflow. Default: Overflow</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="verticalOverflow" type="verticalOverflowValue">
+      <xs:annotation><xs:documentation>Truncate | Overflow. Default: Truncate</xs:documentation></xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+
+  <!-- Image attributes -->
+  <xs:attributeGroup name="imageAttributes">
+    <xs:attribute name="image" type="xs:string">
+      <xs:annotation><xs:documentation>Name of the image in the TTS asset manager, or a direct URL.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="preserveAspect" type="boolValue">
+      <xs:annotation><xs:documentation>Prevent stretching beyond original aspect ratio.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="type" type="imageTypeValue">
+      <xs:annotation><xs:documentation>Simple | Sliced | Filled | Tiled</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="raycastTarget" type="boolValue">
+      <xs:annotation><xs:documentation>Whether this element blocks clicks. Default: true</xs:documentation></xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+
+  <!-- Appearance attributes -->
+  <xs:attributeGroup name="appearanceAttributes">
+    <xs:attribute name="shadow" type="colorValue">
+      <xs:annotation><xs:documentation>Shadow color of this element.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="shadowDistance" type="xs:string">
+      <xs:annotation><xs:documentation>Shadow offset as "x y". Default: 1 -1</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="outline" type="colorValue">
+      <xs:annotation><xs:documentation>Outline color of this element.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="outlineSize" type="xs:string">
+      <xs:annotation><xs:documentation>Outline size as "x y". Default: 1 -1</xs:documentation></xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+
+  <!-- Layout element attributes (for children of layout groups) -->
+  <xs:attributeGroup name="layoutElementAttributes">
+    <xs:attribute name="ignoreLayout" type="boolValue">
+      <xs:annotation><xs:documentation>Ignore parent layout group and use position/size attributes instead. Default: false</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="minWidth" type="xs:string"/>
+    <xs:attribute name="minHeight" type="xs:string"/>
+    <xs:attribute name="preferredWidth" type="xs:string"/>
+    <xs:attribute name="preferredHeight" type="xs:string"/>
+    <xs:attribute name="flexibleWidth" type="xs:string">
+      <xs:annotation><xs:documentation>Relative proportion of extra horizontal space to fill. Typically 0 or 1.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="flexibleHeight" type="xs:string">
+      <xs:annotation><xs:documentation>Relative proportion of extra vertical space to fill. Typically 0 or 1.</xs:documentation></xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+
+  <!-- Position/size attributes -->
+  <xs:attributeGroup name="positionAttributes">
+    <xs:attribute name="rectAlignment" type="rectAlignmentValue">
+      <xs:annotation><xs:documentation>Anchor and pivot point relative to parent. Default: MiddleCenter</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="width" type="xs:string">
+      <xs:annotation><xs:documentation>Width in pixels or percentage (e.g. "200" or "50%"). Default: 100%</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="height" type="xs:string">
+      <xs:annotation><xs:documentation>Height in pixels or percentage (e.g. "100" or "50%"). Default: 100%</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="offsetXY" type="xs:string">
+      <xs:annotation><xs:documentation>Position offset as "x y". Default: 0 0</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="anchorMin" type="xs:string">
+      <xs:annotation><xs:documentation>Bottom-left anchor as "x y" (0 0 = parent bottom-left, 1 1 = parent top-right).</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="anchorMax" type="xs:string">
+      <xs:annotation><xs:documentation>Top-right anchor as "x y".</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="sizeDelta" type="xs:string">
+      <xs:annotation><xs:documentation>Size offset as "x y".</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="pivot" type="xs:string">
+      <xs:annotation><xs:documentation>Pivot point as "x y". Default: 0.5 0.5</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="position" type="xs:string">
+      <xs:annotation><xs:documentation>3D position offset as "x y z". Z moves in/out. Default: 0 0 0</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="rotation" type="xs:string">
+      <xs:annotation><xs:documentation>3D rotation as "x y z". Z rotates like a steering wheel. Default: 0 0 0</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="scale" type="xs:string">
+      <xs:annotation><xs:documentation>Scale around pivot as "x y z". Default: 1 1 1</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="offsetMin" type="xs:string">
+      <xs:annotation><xs:documentation>Offset from anchorMin as "x y".</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="offsetMax" type="xs:string">
+      <xs:annotation><xs:documentation>Offset from anchorMax as "x y".</xs:documentation></xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+
+  <!-- Dragging attributes -->
+  <xs:attributeGroup name="draggingAttributes">
+    <xs:attribute name="allowDragging" type="boolValue">
+      <xs:annotation><xs:documentation>Allow user to drag this element. Does not work on direct children of layout groups. Default: false</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="restrictDraggingToParentBounds" type="boolValue">
+      <xs:annotation><xs:documentation>Prevent dragging outside parent bounds. Default: true</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="returnToOriginalPositionWhenReleased" type="boolValue">
+      <xs:annotation><xs:documentation>Return to original position on release. Default: true</xs:documentation></xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+
+  <!-- Animation attributes -->
+  <xs:attributeGroup name="animationAttributes">
+    <xs:attribute name="showAnimation" type="showAnimationValue">
+      <xs:annotation><xs:documentation>Animation when show() is called. Default: None</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="hideAnimation" type="hideAnimationValue">
+      <xs:annotation><xs:documentation>Animation when hide() is called. Default: None</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="showAnimationDelay" type="xs:string">
+      <xs:annotation><xs:documentation>Seconds to wait before playing show animation. Default: 0</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="hideAnimationDelay" type="xs:string">
+      <xs:annotation><xs:documentation>Seconds to wait before playing hide animation. Default: 0</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="animationDuration" type="xs:string">
+      <xs:annotation><xs:documentation>Duration of show/hide animations in seconds. Default: 0.25</xs:documentation></xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+
+  <!-- Tooltip attributes -->
+  <xs:attributeGroup name="tooltipAttributes">
+    <xs:attribute name="tooltip" type="xs:string">
+      <xs:annotation><xs:documentation>Text shown when hovering over this element.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="tooltipBorderColor" type="colorValue">
+      <xs:annotation><xs:documentation>Default: #FFFFFF</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="tooltipBackgroundColor" type="colorValue">
+      <xs:annotation><xs:documentation>Default: rgba(0,0,0,0.62)</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="tooltipBorderImage" type="xs:string"/>
+    <xs:attribute name="tooltipBackgroundImage" type="xs:string"/>
+    <xs:attribute name="tooltipTextColor" type="colorValue">
+      <xs:annotation><xs:documentation>Default: #FFFFFF</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="tooltipFontSize" type="xs:string">
+      <xs:annotation><xs:documentation>Default: 14</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="tooltipPosition" type="tooltipPositionValue">
+      <xs:annotation><xs:documentation>Default: Right</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="tooltipOffset" type="xs:string">
+      <xs:annotation><xs:documentation>Distance from element in pixels. Default: 8</xs:documentation></xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+
+  <!-- Event attributes -->
+  <xs:attributeGroup name="eventAttributes">
+    <xs:attribute name="onClick" type="xs:string">
+      <xs:annotation><xs:documentation>Lua function called on click. Use "guid/funcName" to target an object script, "Global/funcName" to target Global.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="onMouseEnter" type="xs:string">
+      <xs:annotation><xs:documentation>Lua function called when pointer enters element.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="onMouseExit" type="xs:string">
+      <xs:annotation><xs:documentation>Lua function called when pointer leaves element.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="onDrag" type="xs:string">
+      <xs:annotation><xs:documentation>Lua function called every frame while dragging.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="onBeginDrag" type="xs:string">
+      <xs:annotation><xs:documentation>Lua function called when drag starts.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="onEndDrag" type="xs:string">
+      <xs:annotation><xs:documentation>Lua function called when drag ends.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="onMouseDown" type="xs:string">
+      <xs:annotation><xs:documentation>Lua function called on mouse press.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="onMouseUp" type="xs:string">
+      <xs:annotation><xs:documentation>Lua function called on mouse release.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="onSubmit" type="xs:string">
+      <xs:annotation><xs:documentation>Lua function called when Enter is pressed on an input element.</xs:documentation></xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+
+  <!-- All common attributes combined -->
+  <xs:attributeGroup name="commonAttributes">
+    <xs:attributeGroup ref="generalAttributes"/>
+    <xs:attributeGroup ref="textAttributes"/>
+    <xs:attributeGroup ref="imageAttributes"/>
+    <xs:attributeGroup ref="appearanceAttributes"/>
+    <xs:attributeGroup ref="layoutElementAttributes"/>
+    <xs:attributeGroup ref="positionAttributes"/>
+    <xs:attributeGroup ref="draggingAttributes"/>
+    <xs:attributeGroup ref="animationAttributes"/>
+    <xs:attributeGroup ref="tooltipAttributes"/>
+    <xs:attributeGroup ref="eventAttributes"/>
+  </xs:attributeGroup>
+
+  <!-- ============================================================
+       Base content model — any UI element can contain any other
+       ============================================================ -->
+
+  <xs:group name="anyUIElement">
+    <xs:choice>
+      <xs:element ref="Text"/>
+      <xs:element ref="Image"/>
+      <xs:element ref="ProgressBar"/>
+      <xs:element ref="Button"/>
+      <xs:element ref="InputField"/>
+      <xs:element ref="Toggle"/>
+      <xs:element ref="ToggleButton"/>
+      <xs:element ref="ToggleGroup"/>
+      <xs:element ref="Slider"/>
+      <xs:element ref="Dropdown"/>
+      <xs:element ref="Panel"/>
+      <xs:element ref="HorizontalLayout"/>
+      <xs:element ref="VerticalLayout"/>
+      <xs:element ref="GridLayout"/>
+      <xs:element ref="TableLayout"/>
+      <xs:element ref="HorizontalScrollView"/>
+      <xs:element ref="VerticalScrollView"/>
+      <xs:element ref="Defaults"/>
+    </xs:choice>
+  </xs:group>
+
+  <xs:complexType name="containerType" mixed="true">
+    <xs:sequence>
+      <xs:group ref="anyUIElement" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attributeGroup ref="commonAttributes"/>
+  </xs:complexType>
+
+  <!-- ============================================================
+       Root element
+       ============================================================ -->
+
+  <xs:element name="Xmlui">
+    <xs:annotation><xs:documentation>Root element for TTS XML UI. Contains all UI elements for the Global or object script.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group ref="anyUIElement" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ============================================================
+       Defaults element
+       ============================================================ -->
+
+  <xs:element name="Defaults">
+    <xs:annotation><xs:documentation>Defines default attribute values for element classes. Child elements here set defaults inherited by matching class attributes.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group ref="anyUIElement" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ============================================================
+       Display elements
+       ============================================================ -->
+
+  <xs:element name="Text">
+    <xs:annotation><xs:documentation>Displays static or dynamic text. Supports Rich Text tags like &lt;b&gt;, &lt;i&gt;, &lt;color&gt;.</xs:documentation></xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:attributeGroup ref="commonAttributes"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Image">
+    <xs:annotation><xs:documentation>Displays an image from the TTS asset manager or a URL.</xs:documentation></xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:attributeGroup ref="commonAttributes"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="ProgressBar">
+    <xs:annotation><xs:documentation>Displays a progress bar that can be updated via script.</xs:documentation></xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="fillImage" type="xs:string">
+        <xs:annotation><xs:documentation>Image used for the filled portion.</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="fillImageColor" type="colorValue">
+        <xs:annotation><xs:documentation>Color of the fill image. Default: #FFFFFF</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="percentage" type="xs:string">
+        <xs:annotation><xs:documentation>Fill percentage (0–100). Default: 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="showPercentageText" type="boolValue">
+        <xs:annotation><xs:documentation>Show the percentage as text. Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="percentageTextFormat" type="xs:string">
+        <xs:annotation><xs:documentation>Format string for percentage text. Default: 0.00</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="textColor" type="colorValue">
+        <xs:annotation><xs:documentation>Color of the percentage text. Default: #000000</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="textShadow" type="colorValue"/>
+      <xs:attribute name="textOutline" type="colorValue"/>
+      <xs:attribute name="textAlignment" type="alignmentValue">
+        <xs:annotation><xs:documentation>Default: MiddleCenter</xs:documentation></xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ============================================================
+       Input elements
+       ============================================================ -->
+
+  <xs:element name="Button">
+    <xs:annotation><xs:documentation>A clickable button. Use onClick to trigger a Lua function.</xs:documentation></xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="interactable" type="boolValue">
+        <xs:annotation><xs:documentation>Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="colors" type="colorBlock">
+        <xs:annotation><xs:documentation>normal|highlighted|pressed|disabled colors. Default: #FFFFFF|#FFFFFF|#C8C8C8|rgba(0.78,0.78,0.78,0.5)</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="textColor" type="colorValue"/>
+      <xs:attribute name="textShadow" type="colorValue"/>
+      <xs:attribute name="textOutline" type="colorValue"/>
+      <xs:attribute name="textAlignment" type="alignmentValue">
+        <xs:annotation><xs:documentation>Default: UpperLeft</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="icon" type="xs:string">
+        <xs:annotation><xs:documentation>Asset manager name of the icon image.</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="iconWidth" type="xs:string"/>
+      <xs:attribute name="iconColor" type="colorValue"/>
+      <xs:attribute name="iconAlignment" type="iconAlignmentValue">
+        <xs:annotation><xs:documentation>Left | Right. Default: Left</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="padding" type="xs:string">
+        <xs:annotation><xs:documentation>Padding as "left right top bottom". Default: 0 0 0 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="transition" type="transitionValue">
+        <xs:annotation><xs:documentation>None | ColorTint | SpriteSwap | Animation. Default: ColorTint</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="highlightedSprite" type="xs:string"/>
+      <xs:attribute name="pressedSprite" type="xs:string"/>
+      <xs:attribute name="disabledSprite" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="InputField">
+    <xs:annotation><xs:documentation>A text input field (single or multi-line). Use onValueChanged or onEndEdit to receive input.</xs:documentation></xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="onValueChanged" type="xs:string">
+        <xs:annotation><xs:documentation>Lua function called on every keystroke. Signature: function(player, value, id)</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="onEndEdit" type="xs:string">
+        <xs:annotation><xs:documentation>Lua function called when field loses focus. Signature: function(player, value, id)</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="placeholder" type="xs:string">
+        <xs:annotation><xs:documentation>Hint text shown when the field is empty.</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="interactable" type="boolValue">
+        <xs:annotation><xs:documentation>Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="colors" type="colorBlock"/>
+      <xs:attribute name="lineType" type="lineTypeValue">
+        <xs:annotation><xs:documentation>SingleLine | MultiLineSubmit | MultiLineNewLine. Default: SingleLine</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="characterValidation" type="characterValidationValue">
+        <xs:annotation><xs:documentation>None | Integer | Decimal | Alphanumeric | Name | EmailAddress. Default: None</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="characterLimit" type="xs:string">
+        <xs:annotation><xs:documentation>Maximum character count. 0 = no limit. Default: 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="caretBlinkRate" type="xs:string">
+        <xs:annotation><xs:documentation>Default: 0.85</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="caretWidth" type="xs:string">
+        <xs:annotation><xs:documentation>Default: 1</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="caretColor" type="colorValue">
+        <xs:annotation><xs:documentation>Default: #323232</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="selectionColor" type="colorValue">
+        <xs:annotation><xs:documentation>Default: rgba(0.65,0.8,1,0.75)</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="readOnly" type="boolValue">
+        <xs:annotation><xs:documentation>Default: false</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="textColor" type="colorValue">
+        <xs:annotation><xs:documentation>Default: #323232</xs:documentation></xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Toggle">
+    <xs:annotation><xs:documentation>A simple on/off toggle checkbox. Use onValueChanged to receive state changes.</xs:documentation></xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="onValueChanged" type="xs:string">
+        <xs:annotation><xs:documentation>Lua function called when toggled. Signature: function(player, value, id)</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="interactable" type="boolValue">
+        <xs:annotation><xs:documentation>Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="textColor" type="colorValue">
+        <xs:annotation><xs:documentation>Default: #000000</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="colors" type="colorBlock"/>
+      <xs:attribute name="isOn" type="boolValue">
+        <xs:annotation><xs:documentation>Initial state. Default: false</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="toggleWidth" type="xs:string">
+        <xs:annotation><xs:documentation>Width of the checkbox in pixels. Default: 20</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="toggleHeight" type="xs:string">
+        <xs:annotation><xs:documentation>Height of the checkbox in pixels. Default: 20</xs:documentation></xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="ToggleButton">
+    <xs:annotation><xs:documentation>A toggle styled as a button. Use onValueChanged to receive state changes.</xs:documentation></xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="onValueChanged" type="xs:string">
+        <xs:annotation><xs:documentation>Lua function called when toggled. Signature: function(player, value, id)</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="interactable" type="boolValue">
+        <xs:annotation><xs:documentation>Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="textColor" type="colorValue">
+        <xs:annotation><xs:documentation>Default: #000000</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="colors" type="colorBlock"/>
+      <xs:attribute name="isOn" type="boolValue">
+        <xs:annotation><xs:documentation>Default: false</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="textShadow" type="colorValue"/>
+      <xs:attribute name="textOutline" type="colorValue"/>
+      <xs:attribute name="textAlignment" type="alignmentValue">
+        <xs:annotation><xs:documentation>Default: UpperLeft</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="icon" type="xs:string"/>
+      <xs:attribute name="iconWidth" type="xs:string"/>
+      <xs:attribute name="iconColor" type="colorValue"/>
+      <xs:attribute name="iconAlignment" type="iconAlignmentValue">
+        <xs:annotation><xs:documentation>Left | Right. Default: Left</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="padding" type="xs:string">
+        <xs:annotation><xs:documentation>Padding as "left right top bottom". Default: 0 0 0 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="ToggleGroup">
+    <xs:annotation><xs:documentation>Groups Toggle or ToggleButton elements so only one can be selected at a time (radio buttons).</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group ref="anyUIElement" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="allowSwitchOff" type="boolValue">
+        <xs:annotation><xs:documentation>Allow deselecting the current toggle. Default: false</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="toggleBackgroundImage" type="xs:string">
+        <xs:annotation><xs:documentation>Default background image for nested Toggle elements.</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="toggleBackgroundColor" type="colorValue">
+        <xs:annotation><xs:documentation>Default: #FFFFFF</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="toggleSelectedImage" type="xs:string">
+        <xs:annotation><xs:documentation>Default image for selected nested Toggle elements.</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="toggleSelectedColor" type="colorValue">
+        <xs:annotation><xs:documentation>Default: #FFFFFF</xs:documentation></xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Slider">
+    <xs:annotation><xs:documentation>A value slider. Use onValueChanged to receive value changes.</xs:documentation></xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="onValueChanged" type="xs:string">
+        <xs:annotation><xs:documentation>Lua function called while sliding. Signature: function(player, value, id)</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="interactable" type="boolValue">
+        <xs:annotation><xs:documentation>Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="colors" type="colorBlock"/>
+      <xs:attribute name="minValue" type="xs:string">
+        <xs:annotation><xs:documentation>Default: 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="maxValue" type="xs:string">
+        <xs:annotation><xs:documentation>Default: 1</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="value" type="xs:string">
+        <xs:annotation><xs:documentation>Current value. Default: 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="wholeNumbers" type="boolValue">
+        <xs:annotation><xs:documentation>Snap to whole numbers. Default: false</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="direction" type="xs:string">
+        <xs:annotation><xs:documentation>LeftToRight | RightToLeft | TopToBottom | BottomToTop. Default: LeftToRight</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="backgroundColor" type="colorValue"/>
+      <xs:attribute name="fillColor" type="colorValue"/>
+      <xs:attribute name="fillImage" type="xs:string"/>
+      <xs:attribute name="handleColor" type="colorValue"/>
+      <xs:attribute name="handleImage" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Dropdown">
+    <xs:annotation><xs:documentation>A dropdown/select menu. Add &lt;Option&gt; children for choices. Use onValueChanged to receive selections.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="Option" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="onValueChanged" type="xs:string">
+        <xs:annotation><xs:documentation>Lua function called on selection. Signature: function(player, value, id). Append (selectedIndex) to pass index instead.</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="interactable" type="boolValue">
+        <xs:annotation><xs:documentation>Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="textColor" type="colorValue">
+        <xs:annotation><xs:documentation>Default: #000000</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="itemBackgroundColors" type="colorBlock"/>
+      <xs:attribute name="itemTextColor" type="colorValue">
+        <xs:annotation><xs:documentation>Default: #000000</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="checkColor" type="colorValue">
+        <xs:annotation><xs:documentation>Color of the checkmark beside the selected item. Default: #000000</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="checkImage" type="xs:string"/>
+      <xs:attribute name="arrowColor" type="colorValue">
+        <xs:annotation><xs:documentation>Default: #000000</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="arrowImage" type="xs:string"/>
+      <xs:attribute name="dropdownBackgroundColor" type="colorValue">
+        <xs:annotation><xs:documentation>Default: #000000</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="dropdownBackgroundImage" type="xs:string"/>
+      <xs:attribute name="dropdownHeight" type="xs:string">
+        <xs:annotation><xs:documentation>Height of the expanded dropdown list.</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="scrollbarColors" type="colorBlock"/>
+      <xs:attribute name="scrollbarImage" type="xs:string"/>
+      <xs:attribute name="itemHeight" type="xs:string">
+        <xs:annotation><xs:documentation>Height of each item in the list.</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="value" type="xs:string">
+        <xs:annotation><xs:documentation>Index of the initially selected option (0-based).</xs:documentation></xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Option">
+    <xs:annotation><xs:documentation>An option inside a Dropdown element.</xs:documentation></xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:attribute name="selected" type="boolValue">
+        <xs:annotation><xs:documentation>Whether this option is selected by default.</xs:documentation></xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ============================================================
+       Layout elements
+       ============================================================ -->
+
+  <xs:element name="Panel">
+    <xs:annotation><xs:documentation>A container panel. Add padding to make it behave as a LayoutGroup.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group ref="anyUIElement" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="padding" type="xs:string">
+        <xs:annotation><xs:documentation>Padding as "left right top bottom". Enables layout group behavior when set.</xs:documentation></xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="HorizontalLayout">
+    <xs:annotation><xs:documentation>Arranges children in a horizontal row.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group ref="anyUIElement" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="padding" type="xs:string">
+        <xs:annotation><xs:documentation>Padding as "left right top bottom". Default: 0 0 0 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="spacing" type="xs:string">
+        <xs:annotation><xs:documentation>Spacing between children in pixels. Default: 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="childAlignment" type="alignmentValue">
+        <xs:annotation><xs:documentation>Default: UpperLeft</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="childForceExpandWidth" type="boolValue">
+        <xs:annotation><xs:documentation>Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="childForceExpandHeight" type="boolValue">
+        <xs:annotation><xs:documentation>Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="VerticalLayout">
+    <xs:annotation><xs:documentation>Arranges children in a vertical column.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group ref="anyUIElement" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="padding" type="xs:string">
+        <xs:annotation><xs:documentation>Padding as "left right top bottom". Default: 0 0 0 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="spacing" type="xs:string">
+        <xs:annotation><xs:documentation>Spacing between children in pixels. Default: 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="childAlignment" type="alignmentValue">
+        <xs:annotation><xs:documentation>Default: UpperLeft</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="childForceExpandWidth" type="boolValue">
+        <xs:annotation><xs:documentation>Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="childForceExpandHeight" type="boolValue">
+        <xs:annotation><xs:documentation>Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="GridLayout">
+    <xs:annotation><xs:documentation>Arranges children in a grid.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group ref="anyUIElement" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="padding" type="xs:string">
+        <xs:annotation><xs:documentation>Padding as "left right top bottom". Default: 0 0 0 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="spacing" type="xs:string">
+        <xs:annotation><xs:documentation>Cell spacing as "x y". Default: 0 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="cellSize" type="xs:string">
+        <xs:annotation><xs:documentation>Cell size as "x y". Default: 100 100</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="startCorner" type="startCornerValue">
+        <xs:annotation><xs:documentation>UpperLeft | UpperRight | LowerLeft | LowerRight. Default: UpperLeft</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="startAxis" type="startAxisValue">
+        <xs:annotation><xs:documentation>Horizontal | Vertical. Default: Horizontal</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="childAlignment" type="alignmentValue">
+        <xs:annotation><xs:documentation>Default: UpperLeft</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="constraint" type="constraintValue">
+        <xs:annotation><xs:documentation>Flexible | FixedColumnCount | FixedRowCount. Default: Flexible</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="constraintCount" type="xs:string">
+        <xs:annotation><xs:documentation>Number of columns/rows when constraint is fixed. Default: 2</xs:documentation></xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="TableLayout">
+    <xs:annotation><xs:documentation>HTML-style table layout using Row and Cell children.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="Row" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="padding" type="xs:string">
+        <xs:annotation><xs:documentation>Padding as "left right top bottom". Default: 0 0 0 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="cellSpacing" type="xs:string">
+        <xs:annotation><xs:documentation>Spacing between cells. Default: 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="columnWidths" type="xs:string">
+        <xs:annotation><xs:documentation>Explicit column widths as space-separated floats. Use 0 for auto-size. e.g. "32 0 0 32"</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="automaticallyAddColumns" type="boolValue">
+        <xs:annotation><xs:documentation>Auto-add columns when cells exceed columnWidths count. Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="automaticallyRemoveEmptyColumns" type="boolValue">
+        <xs:annotation><xs:documentation>Auto-remove unused column entries. Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="autoCalculateHeight" type="boolValue">
+        <xs:annotation><xs:documentation>Auto-size height from row preferredHeight values. Default: false</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="useGlobalCellPadding" type="boolValue">
+        <xs:annotation><xs:documentation>Apply cellPadding to all cells. Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="cellPadding" type="xs:string">
+        <xs:annotation><xs:documentation>Padding as "left right top bottom". Default: 0 0 0 0</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="cellBackgroundImage" type="xs:string"/>
+      <xs:attribute name="cellBackgroundColor" type="colorValue">
+        <xs:annotation><xs:documentation>Default: rgba(1,1,1,0.4)</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="rowBackgroundImage" type="xs:string"/>
+      <xs:attribute name="rowBackgroundColor" type="colorValue">
+        <xs:annotation><xs:documentation>Default: clear</xs:documentation></xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Row">
+    <xs:annotation><xs:documentation>A row within a TableLayout.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="Cell" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="dontUseTableRowBackground" type="boolValue">
+        <xs:annotation><xs:documentation>Override the table's row background for this row. Default: false</xs:documentation></xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Cell">
+    <xs:annotation><xs:documentation>A cell within a TableLayout Row.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group ref="anyUIElement" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attribute name="columnSpan" type="xs:string">
+        <xs:annotation><xs:documentation>Number of columns this cell spans. Default: 1</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="dontUseTableCellBackground" type="boolValue">
+        <xs:annotation><xs:documentation>Override the table's cell background for this cell. Default: false</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="overrideGlobalCellPadding" type="boolValue">
+        <xs:annotation><xs:documentation>Use this cell's own padding instead of the table's cellPadding. Default: false</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="padding" type="xs:string">
+        <xs:annotation><xs:documentation>Cell padding when overrideGlobalCellPadding is true. "left right top bottom".</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="childForceExpandWidth" type="boolValue">
+        <xs:annotation><xs:documentation>Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="childForceExpandHeight" type="boolValue">
+        <xs:annotation><xs:documentation>Default: true</xs:documentation></xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ============================================================
+       Scroll views
+       ============================================================ -->
+
+  <xs:attributeGroup name="scrollViewAttributes">
+    <xs:attribute name="onValueChanged" type="xs:string"/>
+    <xs:attribute name="horizontal" type="boolValue"/>
+    <xs:attribute name="vertical" type="boolValue"/>
+    <xs:attribute name="movementType" type="movementTypeValue">
+      <xs:annotation><xs:documentation>Unrestricted | Elastic | Clamped. Default: Clamped</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="elasticity" type="xs:string">
+      <xs:annotation><xs:documentation>Default: 0.1</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="inertia" type="boolValue">
+      <xs:annotation><xs:documentation>Default: true</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="decelerationRate" type="xs:string">
+      <xs:annotation><xs:documentation>Default: 0.135</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="scrollSensitivity" type="xs:string">
+      <xs:annotation><xs:documentation>Default: 1</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="horizontalScrollbarVisibility" type="scrollbarVisibilityValue">
+      <xs:annotation><xs:documentation>Permanent | AutoHide | AutoHideAndExpandViewport</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="verticalScrollbarVisibility" type="scrollbarVisibilityValue">
+      <xs:annotation><xs:documentation>Permanent | AutoHide | AutoHideAndExpandViewport</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="noScrollbars" type="boolValue">
+      <xs:annotation><xs:documentation>Hide all scrollbars. Default: false</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="scrollbarBackgroundColor" type="colorValue">
+      <xs:annotation><xs:documentation>Default: #FFFFFF</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="scrollbarColors" type="colorBlock"/>
+    <xs:attribute name="scrollbarImage" type="xs:string"/>
+  </xs:attributeGroup>
+
+  <xs:element name="HorizontalScrollView">
+    <xs:annotation><xs:documentation>A horizontally scrollable container. Wrap contents in a HorizontalLayout or Panel.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group ref="anyUIElement" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attributeGroup ref="scrollViewAttributes"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="VerticalScrollView">
+    <xs:annotation><xs:documentation>A vertically scrollable container. Wrap contents in a VerticalLayout or Panel.</xs:documentation></xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group ref="anyUIElement" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="commonAttributes"/>
+      <xs:attributeGroup ref="scrollViewAttributes"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
